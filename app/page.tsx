@@ -145,12 +145,27 @@ export default function Home() {
         return "info";
     }
   };
+  
+  const getDifficultyLabel = (difficulty: string) => {
+    switch (difficulty) {
+      case "Beginner":
+        return "Začátečník";
+      case "Intermediate":
+        return "Středně pokročilý";
+      case "Advanced":
+        return "Pokročilý";
+      case "All levels":
+        return "Všechny úrovně";
+      default:
+        return difficulty;
+    }
+  };
 
   const getAvailabilityStatus = (current: number, capacity: number) => {
     const percentage = (current / capacity) * 100;
-    if (percentage >= 90) return { color: "error", text: "Takmer plné" };
-    if (percentage >= 70) return { color: "warning", text: "Obmedzená kapacita" };
-    return { color: "success", text: "Voľné miesta" };
+    if (percentage >= 90) return { color: "error", text: "Skoro plno" };
+    if (percentage >= 70) return { color: "warning", text: "Omezená kapacita" };
+    return { color: "success", text: "Volná místa" };
   };
 
   return (
@@ -294,7 +309,7 @@ export default function Home() {
                           </Typography>
                           <Box sx={{ display: "flex", gap: 1, mb: 2, flexWrap: "wrap" }}>
                             <Chip
-                              label={fitnessClass.difficulty}
+                              label={getDifficultyLabel(fitnessClass.difficulty)}
                               size="small"
                               sx={{
                                 background:

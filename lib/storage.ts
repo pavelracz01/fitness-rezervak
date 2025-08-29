@@ -13,8 +13,8 @@ const initialClasses: FitnessClass[] = [
     duration: 45,
     capacity: 20,
     currentReservations: 0,
-    difficulty: "Začiatočník",
-    description: "Intenzívny funkčný tréning kombinujúci silu, kondíciu a rýchlosť"
+    difficulty: "Beginner",
+    description: "Základní funkční trénink pro začátečníky - lehká intenzita"
   },
   {
     id: "2",
@@ -25,8 +25,8 @@ const initialClasses: FitnessClass[] = [
     duration: 45,
     capacity: 20,
     currentReservations: 0,
-    difficulty: "Začiatočník",
-    description: "Dynamický tréning zameraný na celkové posilnenie a vytrvalosť"
+    difficulty: "Beginner",
+    description: "Pokračování základního tréninku - mírná intenzita"
   }
 ];
 
