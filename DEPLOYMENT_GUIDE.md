@@ -104,8 +104,10 @@ git checkout main
 3. **DÔLEŽITÉ - Konfigurácia:**
    - **Project Name:** `fitness-rezervak-test`
    - **Framework Preset:** Next.js
-   - V sekcii **Git** kliknite na **Edit**
-   - **Production Branch:** zmeňte z `main` na `test`
+   - Kliknite na **Show advanced** (pod Environment Variables)
+   - V sekcii **Build & Development Settings** nájdete:
+     - **Production Branch:** zmeňte z `main` na `test`
+   - Alternatíva: Nechajte main a po deploy zmeníte v Settings → Git → Production Branch
 4. Kliknite **Deploy**
 
 Teraz máte 2 projekty:
