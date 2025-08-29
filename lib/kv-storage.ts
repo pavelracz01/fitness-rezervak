@@ -80,21 +80,23 @@ export class KVStorage {
 
   // === RESERVATIONS ===
   static async addReservation(reservation: Reservation): Promise<void> {
-    // Store reservation details
-    await kv.hset(this.key(`reservation:${reservation.id}`), reservation);
-    
-    // Add to class reservations list
-    await kv.lpush(this.key(`class:${reservation.classId}:reservations`), reservation.id);
-    
-    // Add to global reservations list for admin
-    await kv.lpush(this.key('reservations:all'), {
+    // Store reservation details - convert to plain object for KV
+    const reservationData = {
       id: reservation.id,
       classId: reservation.classId,
       firstName: reservation.firstName,
       lastName: reservation.lastName,
       email: reservation.email,
       createdAt: reservation.createdAt
-    });
+    };
+    
+    await kv.hset(this.key(`reservation:${reservation.id}`), reservationData);
+    
+    // Add to class reservations list
+    await kv.lpush(this.key(`class:${reservation.classId}:reservations`), reservation.id);
+    
+    // Add to global reservations list for admin
+    await kv.lpush(this.key('reservations:all'), reservationData);
     
     // Update class count
     await this.updateClassCount(reservation.classId, true);
