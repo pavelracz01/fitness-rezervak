@@ -1,16 +1,30 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs/promises';
-import path from 'path';
+import { KVStorage } from '@/lib/kv-storage';
+
+// Force dynamic rendering
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function GET() {
   try {
-    const filePath = path.join(process.cwd(), 'data', 'classes.json');
-    const fileContent = await fs.readFile(filePath, 'utf-8');
-    const data = JSON.parse(fileContent);
-    
-    return NextResponse.json(data.classes);
+    const classes = await KVStorage.getClasses();
+    return NextResponse.json(classes, {
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0',
+      }
+    });
   } catch (error) {
-    console.error('Error reading classes:', error);
-    return NextResponse.json({ error: 'Failed to fetch classes' }, { status: 500 });
+    console.error('Error fetching classes:', error);
+    // Fallback to in-memory storage if KV is not configured
+    const { storage } = await import('@/lib/storage');
+    return NextResponse.json(storage.getClasses(), {
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0',
+      }
+    });
   }
 }

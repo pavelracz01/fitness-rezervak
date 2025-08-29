@@ -6,8 +6,8 @@ import Providers from "@/components/Providers";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Fitness Rezervácie",
-  description: "Rezervačný systém pre fitness lekcie",
+  title: "Fitness Rezervácie [STAGE]",
+  description: "STAGE - Rezervačný systém pre fitness lekcie",
 };
 
 export default function RootLayout({

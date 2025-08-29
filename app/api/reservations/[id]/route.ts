@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import fs from 'fs/promises';
-import path from 'path';
-import { Reservation } from '@/types';
-import { FitnessClass } from '@/types';
+import { KVStorage } from '@/lib/kv-storage';
 
 export async function GET(
   request: NextRequest,
@@ -10,35 +7,45 @@ export async function GET(
 ) {
   try {
     const reservationId = params.id;
-
-    const reservationsPath = path.join(process.cwd(), 'data', 'reservations.json');
-    const classesPath = path.join(process.cwd(), 'data', 'classes.json');
-
-    const reservationsContent = await fs.readFile(reservationsPath, 'utf-8');
-    const reservationsData = JSON.parse(reservationsContent);
-
-    const reservation = reservationsData.reservations.find(
-      (r: Reservation) => r.id === reservationId
-    );
-
-    if (!reservation) {
-      return NextResponse.json(
-        { error: 'Reservation not found' },
-        { status: 404 }
-      );
-    }
-
-    const classesContent = await fs.readFile(classesPath, 'utf-8');
-    const classesData = JSON.parse(classesContent);
     
-    const classInfo = classesData.classes.find(
-      (c: FitnessClass) => c.id === reservation.classId
-    );
+    // Try KV storage first
+    try {
+      const reservation = await KVStorage.getReservationById(reservationId);
 
-    return NextResponse.json({
-      ...reservation,
-      classInfo,
-    });
+      if (!reservation) {
+        return NextResponse.json(
+          { error: 'Reservation not found' },
+          { status: 404 }
+        );
+      }
+
+      const classInfo = await KVStorage.getClassById(reservation.classId);
+
+      return NextResponse.json({
+        ...reservation,
+        classInfo,
+      });
+    } catch (kvError) {
+      console.error('KV error, falling back to in-memory:', kvError);
+      
+      // Fallback to in-memory storage
+      const { storage } = await import('@/lib/storage');
+      const reservation = storage.getReservationById(reservationId);
+
+      if (!reservation) {
+        return NextResponse.json(
+          { error: 'Reservation not found' },
+          { status: 404 }
+        );
+      }
+
+      const classInfo = storage.getClassById(reservation.classId);
+
+      return NextResponse.json({
+        ...reservation,
+        classInfo,
+      });
+    }
   } catch (error) {
     console.error('Error fetching reservation:', error);
     return NextResponse.json(
