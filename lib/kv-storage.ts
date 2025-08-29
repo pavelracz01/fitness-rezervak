@@ -2,7 +2,16 @@ import { kv } from '@vercel/kv';
 import { FitnessClass, Reservation } from '@/types';
 
 // Environment-aware prefix for data isolation
-const ENV_PREFIX = process.env.VERCEL_ENV === 'production' ? 'prod' : 'stage';
+// VERCEL_ENV can be: production, preview, development
+// We'll use branch name for better isolation
+const getBranchPrefix = () => {
+  const branch = process.env.VERCEL_GIT_COMMIT_REF;
+  if (branch === 'main') return 'prod';
+  if (branch === 'stage') return 'stage';
+  return process.env.VERCEL_ENV || 'dev';
+};
+
+const ENV_PREFIX = getBranchPrefix();
 
 export class KVStorage {
   // Helper to add environment prefix

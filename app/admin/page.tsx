@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   Container,
   Typography,
@@ -24,7 +24,22 @@ import { Refresh, Delete } from '@mui/icons-material';
 
 export default function AdminPage() {
   const [apiKey, setApiKey] = useState('');
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<{
+    environment: string;
+    stats: {
+      totalReservations: number;
+      classCounts: Record<string, number>;
+    };
+    reservations: Array<{
+      id: string;
+      classId: string;
+      firstName: string;
+      lastName: string;
+      email: string;
+      createdAt: string;
+    }>;
+    count: number;
+  } | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -50,7 +65,7 @@ export default function AdminPage() {
 
       const result = await response.json();
       setData(result);
-    } catch (err) {
+    } catch {
       setError('Neplatný API klíč nebo chyba serveru');
       setData(null);
     } finally {
@@ -81,7 +96,7 @@ export default function AdminPage() {
         alert('Data byla úspěšně resetována');
         fetchReservations();
       }
-    } catch (err) {
+    } catch {
       setError('Chyba při resetování dat');
     } finally {
       setLoading(false);
@@ -193,7 +208,7 @@ export default function AdminPage() {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {data.reservations.map((reservation: any) => (
+                  {data.reservations.map((reservation) => (
                     <TableRow key={reservation.id}>
                       <TableCell>{reservation.id}</TableCell>
                       <TableCell>{reservation.classId}</TableCell>
