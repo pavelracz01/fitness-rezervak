@@ -125,6 +125,8 @@ Teraz máte 2 projekty:
 
 ### 4.2 Pridanie DNS záznamov
 
+**DÔLEŽITÉ:** Používame CNAME záznamy, NIE nameservery! Ignorujte správu vo Vercel o nameserveroch.
+
 Pridajte nasledujúce záznamy:
 
 #### Pre produkciu (rezervace.fitnessforjoy.eu):
@@ -135,7 +137,7 @@ Hodnota: cname.vercel-dns.com
 TTL: 3600
 ```
 
-#### Pre test (rezervacetest.fitnessforjoy.eu):
+#### Pre stage/test (rezervacetest.fitnessforjoy.eu):
 ```
 Typ: CNAME
 Názov: rezervacetest
@@ -144,6 +146,8 @@ TTL: 3600
 ```
 
 **Uložte zmeny!**
+
+**Poznámka:** Ak Vercel zobrazuje správu o nameserveroch, ignorujte ju. Pre subdomény stačia CNAME záznamy.
 
 ---
 

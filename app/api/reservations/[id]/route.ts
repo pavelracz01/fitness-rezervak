@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import fs from 'fs/promises';
-import path from 'path';
-import { Reservation } from '@/types';
-import { FitnessClass } from '@/types';
+import { storage } from '@/lib/storage';
 
 export async function GET(
   request: NextRequest,
@@ -10,16 +7,7 @@ export async function GET(
 ) {
   try {
     const reservationId = params.id;
-
-    const reservationsPath = path.join(process.cwd(), 'data', 'reservations.json');
-    const classesPath = path.join(process.cwd(), 'data', 'classes.json');
-
-    const reservationsContent = await fs.readFile(reservationsPath, 'utf-8');
-    const reservationsData = JSON.parse(reservationsContent);
-
-    const reservation = reservationsData.reservations.find(
-      (r: Reservation) => r.id === reservationId
-    );
+    const reservation = storage.getReservationById(reservationId);
 
     if (!reservation) {
       return NextResponse.json(
@@ -28,12 +16,7 @@ export async function GET(
       );
     }
 
-    const classesContent = await fs.readFile(classesPath, 'utf-8');
-    const classesData = JSON.parse(classesContent);
-    
-    const classInfo = classesData.classes.find(
-      (c: FitnessClass) => c.id === reservation.classId
-    );
+    const classInfo = storage.getClassById(reservation.classId);
 
     return NextResponse.json({
       ...reservation,

@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import fs from 'fs/promises';
-import path from 'path';
-import { Reservation, FitnessClass } from '@/types';
+import { Reservation } from '@/types';
+import { storage } from '@/lib/storage';
 
 export async function POST(request: NextRequest) {
   try {
@@ -15,13 +14,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const classesPath = path.join(process.cwd(), 'data', 'classes.json');
-    const reservationsPath = path.join(process.cwd(), 'data', 'reservations.json');
-
-    const classesContent = await fs.readFile(classesPath, 'utf-8');
-    const classesData = JSON.parse(classesContent);
-    
-    const fitnessClass = classesData.classes.find((c: FitnessClass) => c.id === classId);
+    const fitnessClass = storage.getClassById(classId);
     
     if (!fitnessClass) {
       return NextResponse.json(
@@ -37,9 +30,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const reservationsContent = await fs.readFile(reservationsPath, 'utf-8');
-    const reservationsData = JSON.parse(reservationsContent);
-
     const newReservation: Reservation = {
       id: `RES-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
       classId,
@@ -49,12 +39,7 @@ export async function POST(request: NextRequest) {
       createdAt: new Date().toISOString(),
     };
 
-    reservationsData.reservations.push(newReservation);
-
-    fitnessClass.currentReservations += 1;
-
-    await fs.writeFile(classesPath, JSON.stringify(classesData, null, 2));
-    await fs.writeFile(reservationsPath, JSON.stringify(reservationsData, null, 2));
+    storage.addReservation(newReservation);
 
     return NextResponse.json({
       message: 'Reservation created successfully',

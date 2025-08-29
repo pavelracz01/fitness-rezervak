@@ -1,16 +1,12 @@
 import { NextResponse } from 'next/server';
-import fs from 'fs/promises';
-import path from 'path';
+import { storage } from '@/lib/storage';
 
 export async function GET() {
   try {
-    const filePath = path.join(process.cwd(), 'data', 'classes.json');
-    const fileContent = await fs.readFile(filePath, 'utf-8');
-    const data = JSON.parse(fileContent);
-    
-    return NextResponse.json(data.classes);
+    const classes = storage.getClasses();
+    return NextResponse.json(classes);
   } catch (error) {
-    console.error('Error reading classes:', error);
+    console.error('Error fetching classes:', error);
     return NextResponse.json({ error: 'Failed to fetch classes' }, { status: 500 });
   }
 }
