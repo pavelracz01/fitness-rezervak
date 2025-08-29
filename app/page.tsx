@@ -206,7 +206,7 @@ export default function Home() {
                   letterSpacing: "-0.02em",
                 }}
               >
-                Fitness For Joy - Narozeniny
+                Fitness For Joy - Narozeniny [STAGE]
               </Typography>
               <Typography
                 variant="h5"

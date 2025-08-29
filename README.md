@@ -1,4 +1,4 @@
-# Fitness Rezervačný Systém
+# Fitness Rezervačný Systém - STAGE Environment
 
 Moderný a responzívny rezervačný systém pre fitness lekcie s tmavým dizajnom a Material UI.
 
