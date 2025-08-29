@@ -1,0 +1,28 @@
+{
+  "classes": [
+    {
+      "id": "1",
+      "name": "Bcross 1",
+      "instructor": "Terezka & Marian",
+      "date": "2025-09-06",
+      "time": "14:45-15:15",
+      "duration": 45,
+      "capacity": 20,
+      "currentReservations": 16,
+      "difficulty": "Začiatočník",
+      "description": "Intenzívny funkčný tréning kombinujúci silu, kondíciu a rýchlosť"
+    },
+    {
+      "id": "2",
+      "name": "Bcross 2",
+      "instructor": "Terezka & Marian",
+      "date": "2025-09-06",
+      "time": "15:30-16:15",
+      "duration": 45,
+      "capacity": 20,
+      "currentReservations": 14,
+      "difficulty": "Začiatočník",
+      "description": "Dynamický tréning zameraný na celkové posilnenie a vytrvalosť"
+    }
+  ]
+}

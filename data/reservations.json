@@ -1,0 +1,36 @@
+{
+  "reservations": [
+    {
+      "id": "RES-1756488912357-t3nv43jq2",
+      "classId": "1",
+      "firstName": "Pavel",
+      "lastName": "Racz",
+      "email": "pavelracz@gmail.com",
+      "createdAt": "2025-08-29T17:35:12.357Z"
+    },
+    {
+      "id": "RES-1756489389731-60m0e9d1j",
+      "classId": "1",
+      "firstName": "Pavel",
+      "lastName": "Rácz",
+      "email": "pavelracz@gmail.com",
+      "createdAt": "2025-08-29T17:43:09.731Z"
+    },
+    {
+      "id": "RES-1756489427236-mwvalw418",
+      "classId": "2",
+      "firstName": "Anonym",
+      "lastName": "Anonymny",
+      "email": "pavelracz@me.com",
+      "createdAt": "2025-08-29T17:43:47.236Z"
+    },
+    {
+      "id": "RES-1756489460024-t6xq4ujyn",
+      "classId": "2",
+      "firstName": "Jebem",
+      "lastName": "Nato",
+      "email": "pavelracz@gmail.com",
+      "createdAt": "2025-08-29T17:44:20.024Z"
+    }
+  ]
+}
