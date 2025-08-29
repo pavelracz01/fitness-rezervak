@@ -82,15 +82,15 @@ export default function Home() {
     const newErrors: Partial<ReservationForm> = {};
 
     if (!formData.firstName.trim()) {
-      newErrors.firstName = "Meno je povinné";
+      newErrors.firstName = "Jméno je povinné";
     }
     if (!formData.lastName.trim()) {
-      newErrors.lastName = "Priezvisko je povinné";
+      newErrors.lastName = "Příjmení je povinné";
     }
     if (!formData.email.trim()) {
       newErrors.email = "Email je povinný";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Neplatný formát emailu";
+      newErrors.email = "Neplatný formát e-mailu";
     }
 
     setErrors(newErrors);
@@ -116,18 +116,18 @@ export default function Home() {
       if (response.ok) {
         const result = await response.json();
         handleCloseDialog();
-        setSuccessMessage("Rezervácia bola úspešne vytvorená!");
+        setSuccessMessage("Rezervace byla úspěšně vytvořena!");
         fetchClasses();
 
         setTimeout(() => {
           window.location.href = `/confirmation/${result.reservationId}`;
         }, 1500);
       } else {
-        throw new Error("Rezervácia zlyhala");
+        throw new Error("Rezervace selhala");
       }
     } catch (error) {
       console.error("Error creating reservation:", error);
-      setErrors({ email: "Nastala chyba pri vytváraní rezervácie" });
+      setErrors({ email: "Nastala chyba při vytváření rezervace" });
     } finally {
       setLoading(false);
     }
@@ -233,7 +233,7 @@ export default function Home() {
                   textTransform: "uppercase",
                 }}
               >
-                Rezervačný systém
+                Rezervační systém
               </Typography>
             </Box>
           </Fade>
@@ -379,7 +379,7 @@ export default function Home() {
                           </Box>
                           <Box>
                             <Typography variant="caption" sx={{ color: "rgba(255, 255, 255, 0.4)", display: "block", mb: 0.5 }}>
-                              Dátum
+                              Datum
                             </Typography>
                             <Typography variant="body2" sx={{ fontWeight: 500 }}>
                               {dayjs(fitnessClass.date).format("DD.MM.")}
@@ -387,7 +387,7 @@ export default function Home() {
                           </Box>
                           <Box>
                             <Typography variant="caption" sx={{ color: "rgba(255, 255, 255, 0.4)", display: "block", mb: 0.5 }}>
-                              Trvanie
+                              Trvání
                             </Typography>
                             <Typography variant="body2" sx={{ fontWeight: 500 }}>
                               {fitnessClass.duration} min
@@ -398,7 +398,7 @@ export default function Home() {
                         <Box sx={{ mt: "auto" }}>
                           <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1 }}>
                             <Typography variant="caption" sx={{ color: "rgba(255, 255, 255, 0.6)" }}>
-                              Obsadenosť
+                              Obsazenost
                             </Typography>
                             <Typography
                               variant="caption"
@@ -465,7 +465,7 @@ export default function Home() {
                             },
                           }}
                         >
-                          {isFull ? "Plne obsadené" : "Rezervovať"}
+                          {isFull ? "Plně obsazeno" : "Rezervovat"}
                         </Button>
                       </CardActions>
                     </Card>
@@ -495,7 +495,7 @@ export default function Home() {
           }}
         >
           <Typography variant="h5" fontWeight={600}>
-            Rezervácia: {selectedClass?.name}
+            Rezervace: {selectedClass?.name}
           </Typography>
           <IconButton onClick={handleCloseDialog} size="small">
             <Close />
@@ -515,7 +515,7 @@ export default function Home() {
 
           <Box sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}>
             <TextField
-              label="Meno"
+              label="Jméno"
               fullWidth
               value={formData.firstName}
               onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
@@ -525,7 +525,7 @@ export default function Home() {
               autoFocus
             />
             <TextField
-              label="Priezvisko"
+              label="Příjmení"
               fullWidth
               value={formData.lastName}
               onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
@@ -557,7 +557,7 @@ export default function Home() {
             startIcon={loading ? null : <CheckCircle />}
             sx={{ minWidth: 120 }}
           >
-            {loading ? "Rezervujem..." : "Rezervovať"}
+            {loading ? "Rezervuji..." : "Rezervovat"}
           </Button>
         </DialogActions>
       </Dialog>

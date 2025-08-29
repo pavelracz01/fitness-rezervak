@@ -183,10 +183,10 @@ export default function ConfirmationPage() {
                     WebkitTextFillColor: 'transparent',
                   }}
                 >
-                  Rezervácia potvrdená!
+                  Rezervace potvrzena!
                 </Typography>
                 <Typography variant="h6" color="text.secondary">
-                  Vaša rezervácia bola úspešne vytvorená
+                  Vaše rezervace byla úspěšně vytvořena
                 </Typography>
               </Box>
             </Grow>
@@ -218,7 +218,7 @@ export default function ConfirmationPage() {
                     color="text.secondary"
                     sx={{ fontWeight: 600 }}
                   >
-                    ID Rezervácie
+                    ID Rezervace
                   </Typography>
                   <Typography variant="h5" sx={{ fontFamily: 'monospace', mt: 0.5 }}>
                     {reservation.id}
@@ -246,7 +246,7 @@ export default function ConfirmationPage() {
                         <Person sx={{ color: 'text.secondary' }} />
                         <Box>
                           <Typography variant="caption" color="text.secondary">
-                            Inštruktor
+                            Instruktor
                           </Typography>
                           <Typography variant="body1">
                             {reservation.classInfo.instructor}
