@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
+import { Reservation } from '@/types';
+import { FitnessClass } from '@/types';
 
 export async function GET(
   request: NextRequest,
@@ -16,7 +18,7 @@ export async function GET(
     const reservationsData = JSON.parse(reservationsContent);
 
     const reservation = reservationsData.reservations.find(
-      (r: any) => r.id === reservationId
+      (r: Reservation) => r.id === reservationId
     );
 
     if (!reservation) {
@@ -30,7 +32,7 @@ export async function GET(
     const classesData = JSON.parse(classesContent);
     
     const classInfo = classesData.classes.find(
-      (c: any) => c.id === reservation.classId
+      (c: FitnessClass) => c.id === reservation.classId
     );
 
     return NextResponse.json({

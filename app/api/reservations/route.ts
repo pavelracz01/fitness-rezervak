@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
-import { Reservation } from '@/types';
+import { Reservation, FitnessClass } from '@/types';
 
 export async function POST(request: NextRequest) {
   try {
@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
     const classesContent = await fs.readFile(classesPath, 'utf-8');
     const classesData = JSON.parse(classesContent);
     
-    const fitnessClass = classesData.classes.find((c: any) => c.id === classId);
+    const fitnessClass = classesData.classes.find((c: FitnessClass) => c.id === classId);
     
     if (!fitnessClass) {
       return NextResponse.json(

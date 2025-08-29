@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import {
   Container,
   Typography,
-  Grid,
   Card,
   CardContent,
   CardActions,
@@ -24,8 +23,9 @@ import {
   useTheme,
   Fade,
   Slide,
+  Grid,
 } from "@mui/material";
-import { AccessTime, Person, CalendarToday, FitnessCenter, Close, CheckCircle, Groups } from "@mui/icons-material";
+import { FitnessCenter, Close, CheckCircle } from "@mui/icons-material";
 import { FitnessClass, ReservationForm } from "@/types";
 import dayjs from "dayjs";
 import "dayjs/locale/sk";
@@ -469,7 +469,7 @@ export default function Home() {
         fullWidth
         fullScreen={isMobile}
         TransitionComponent={Slide}
-        TransitionProps={{ direction: "up" } as any}
+        TransitionProps={{ direction: "up" } as React.ComponentProps<typeof Slide>}
       >
         <DialogTitle
           sx={{
