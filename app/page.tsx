@@ -53,7 +53,13 @@ export default function Home() {
 
   const fetchClasses = async () => {
     try {
-      const response = await fetch("/api/classes");
+      // Add timestamp to bypass cache
+      const response = await fetch(`/api/classes?t=${Date.now()}`, {
+        cache: 'no-store',
+        headers: {
+          'Cache-Control': 'no-cache',
+        }
+      });
       const data = await response.json();
       setClasses(data);
     } catch (error) {
