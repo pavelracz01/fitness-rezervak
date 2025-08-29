@@ -151,17 +151,9 @@ export class KVStorage {
         this.key('reservations:all'),
         0,
         -1
-      );
+      ) as unknown as Reservation[];
       
-      // Convert each item back to Reservation type
-      return (reservations || []).map((item) => ({
-        id: item.id as string,
-        classId: item.classId as string,
-        firstName: item.firstName as string,
-        lastName: item.lastName as string,
-        email: item.email as string,
-        createdAt: item.createdAt as string
-      }));
+      return reservations || [];
     } catch (error) {
       console.error('KV getAllReservations error:', error);
       return [];
