@@ -104,8 +104,18 @@ export class KVStorage {
 
   static async getReservationById(id: string): Promise<Reservation | null> {
     try {
-      const reservation = await kv.hgetall<Reservation>(this.key(`reservation:${id}`));
-      return reservation;
+      const reservation = await kv.hgetall(this.key(`reservation:${id}`));
+      if (!reservation) return null;
+      
+      // Convert back to Reservation type
+      return {
+        id: reservation.id as string,
+        classId: reservation.classId as string,
+        firstName: reservation.firstName as string,
+        lastName: reservation.lastName as string,
+        email: reservation.email as string,
+        createdAt: reservation.createdAt as string
+      };
     } catch (error) {
       console.error('KV getReservationById error:', error);
       return null;
@@ -137,12 +147,21 @@ export class KVStorage {
 
   static async getAllReservations(): Promise<Reservation[]> {
     try {
-      const reservations = await kv.lrange<Reservation>(
+      const reservations = await kv.lrange(
         this.key('reservations:all'),
         0,
         -1
       );
-      return reservations || [];
+      
+      // Convert each item back to Reservation type
+      return (reservations || []).map((item: any) => ({
+        id: item.id as string,
+        classId: item.classId as string,
+        firstName: item.firstName as string,
+        lastName: item.lastName as string,
+        email: item.email as string,
+        createdAt: item.createdAt as string
+      }));
     } catch (error) {
       console.error('KV getAllReservations error:', error);
       return [];
