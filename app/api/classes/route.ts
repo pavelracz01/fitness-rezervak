@@ -1,12 +1,14 @@
 import { NextResponse } from 'next/server';
-import { storage } from '@/lib/storage';
+import { KVStorage } from '@/lib/kv-storage';
 
 export async function GET() {
   try {
-    const classes = storage.getClasses();
+    const classes = await KVStorage.getClasses();
     return NextResponse.json(classes);
   } catch (error) {
     console.error('Error fetching classes:', error);
-    return NextResponse.json({ error: 'Failed to fetch classes' }, { status: 500 });
+    // Fallback to in-memory storage if KV is not configured
+    const { storage } = await import('@/lib/storage');
+    return NextResponse.json(storage.getClasses());
   }
 }
