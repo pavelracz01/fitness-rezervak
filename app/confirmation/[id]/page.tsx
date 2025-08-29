@@ -114,10 +114,10 @@ export default function ConfirmationPage() {
           <Card sx={{ textAlign: 'center', p: 4 }}>
             <ErrorOutline sx={{ fontSize: 64, color: 'error.main', mb: 2 }} />
             <Typography variant="h5" gutterBottom>
-              Rezervácia nenájdená
+              Rezervace nenalezena
             </Typography>
             <Typography variant="body2" color="text.secondary" paragraph>
-              Žiaľ, nemôžeme nájsť vašu rezerváciu. Možno už vypršala alebo bola zrušená.
+              Bohužel nemůžeme najít vaši rezervaci. Možná již vypršela nebo byla zrušena.
             </Typography>
             <Button
               variant="contained"
@@ -125,7 +125,7 @@ export default function ConfirmationPage() {
               onClick={() => router.push('/')}
               sx={{ mt: 2 }}
             >
-              Späť na hlavnú stránku
+              Zpět na hlavní stránku
             </Button>
           </Card>
         </Container>
@@ -212,20 +212,6 @@ export default function ConfirmationPage() {
               }}
             >
               <CardContent sx={{ p: 4 }}>
-                <Box sx={{ mb: 3 }}>
-                  <Typography
-                    variant="overline"
-                    color="text.secondary"
-                    sx={{ fontWeight: 600 }}
-                  >
-                    ID Rezervace
-                  </Typography>
-                  <Typography variant="h5" sx={{ fontFamily: 'monospace', mt: 0.5 }}>
-                    {reservation.id}
-                  </Typography>
-                </Box>
-
-                <Divider sx={{ my: 3 }} />
 
                 {reservation.classInfo && (
                   <>
@@ -258,7 +244,7 @@ export default function ConfirmationPage() {
                         <CalendarToday sx={{ color: 'text.secondary' }} />
                         <Box>
                           <Typography variant="caption" color="text.secondary">
-                            Dátum
+                            Datum
                           </Typography>
                           <Typography variant="body1">
                             {dayjs(reservation.classInfo.date).format('DD. MMMM YYYY')}
@@ -301,19 +287,6 @@ export default function ConfirmationPage() {
                   </Box>
                 </Box>
 
-                <Box
-                  sx={{
-                    mt: 4,
-                    p: 2,
-                    borderRadius: 2,
-                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
-                    border: '1px solid rgba(76, 175, 80, 0.3)',
-                  }}
-                >
-                  <Typography variant="body2" color="success.main" sx={{ fontWeight: 500 }}>
-                    ✓ Potvrdenie bolo odoslané na váš email
-                  </Typography>
-                </Box>
 
                 <Box sx={{ mt: 4, display: 'flex', gap: 2, justifyContent: 'center' }}>
                   <Button
@@ -323,7 +296,7 @@ export default function ConfirmationPage() {
                     onClick={() => router.push('/')}
                     fullWidth={isMobile}
                   >
-                    Späť na hlavnú stránku
+                    Zpět na hlavní stránku
                   </Button>
                 </Box>
               </CardContent>
@@ -331,13 +304,13 @@ export default function ConfirmationPage() {
 
             <Box sx={{ textAlign: 'center', mt: 4 }}>
               <Typography variant="body2" color="text.secondary">
-                V prípade otázok nás kontaktujte na{' '}
+                V případě otázek nás kontaktujte na{' '}
                 <Typography
                   component="span"
                   variant="body2"
                   sx={{ color: 'primary.main', fontWeight: 500 }}
                 >
-                  info@fitness.sk
+                  fitnessforjoy@seznam.cz
                 </Typography>
               </Typography>
             </Box>
