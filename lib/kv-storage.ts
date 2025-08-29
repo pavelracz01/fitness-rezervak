@@ -154,7 +154,7 @@ export class KVStorage {
       );
       
       // Convert each item back to Reservation type
-      return (reservations || []).map((item: any) => ({
+      return (reservations || []).map((item) => ({
         id: item.id as string,
         classId: item.classId as string,
         firstName: item.firstName as string,
